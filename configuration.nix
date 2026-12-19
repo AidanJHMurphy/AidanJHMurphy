@@ -137,6 +137,9 @@ in {
   services.logind.lidSwitchDocked = "ignore";
   services.logind.lidSwitchExternalPower = "lock";
 
+  # enable thunderbolt device connections (e.g. dock)
+  services.hardware.bolt.enable = true;
+
   # Enable PCSC-Lite daemon
   services.pcscd.enable = true;
 
