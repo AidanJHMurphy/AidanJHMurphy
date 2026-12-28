@@ -240,6 +240,8 @@ in {
       sox # audio conversion tool
       ardour # recording software
       typst # typesetting system
+
+      alsa-scarlett-gui # Focusrite interface controller
     ];
   };
 
@@ -316,6 +318,7 @@ in {
 
   # enable the docker daemon
   virtualisation.docker.enable = true;
+  services.fwupd.enable = true; # firmware updater (useful for docking stations)
 
   # gnome-settings-daemon udev rules required for systeay icons
   services.udev.packages = with pkgs; [
