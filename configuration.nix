@@ -303,6 +303,7 @@ in {
     docker # consistent package shipping
     localsend # send files across devices
     zip # compression tool
+    trash-cli # convenient trash cleanup utility
 
     go # golang software
     cargo # rust project build and dependency management
@@ -316,6 +317,26 @@ in {
     gnomeExtensions.just-perfection # finely tweak gnome desktop
     gnomeExtensions.custom-accent-colors # add accent colors to gnome desktop
   ];
+
+  systemd.timers."empty-trash" = {
+    wantedBy = ["timers.target"];
+    timerConfig = {
+      OnActiveSec = "5m";
+      OnCalendar = "weekly";
+      Unit = "empty-trash.service";
+    };
+  };
+
+  systemd.user.services."empty-trash" = {
+    script = ''
+      # remove files from trash that are more than 10 days old
+      ${pkgs.trash-cli}/bin/trash-empty -f 10
+    '';
+    serviceConfig = {
+      Type = "oneshot";
+    };
+    unitConfig.ConditionUser = "!root";
+  };
 
   # enable the docker daemon
   virtualisation.docker.enable = true;
@@ -346,8 +367,6 @@ in {
     # to find the required libraries, use ldd [binary]
     # https://github.com/Mic92/nix-ld?tab=readme-ov-file#Usage
   ];
-
-  # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
