@@ -318,7 +318,7 @@ in {
     gnomeExtensions.custom-accent-colors # add accent colors to gnome desktop
   ];
 
-  systemd.timers."empty-trash" = {
+  systemd.user.timers."empty-trash" = {
     wantedBy = ["timers.target"];
     timerConfig = {
       OnActiveSec = "5m";
